@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Golden Years Care | Elderly Support System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f9f7f3;
+            color: #2e3b2c;
+            line-height: 1.5;
+        }
+
+        /* Navigation styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fffef7;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2dcd0;
+        }
+
+        .logo-area h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2c6e2f, #5a9e4e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 0.75rem;
+            color: #7c6e4e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3c5a3a;
+            padding: 0.5rem 0.8rem;
+            transition: 0.2s;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #e9f0e5;
+            color: #2b5e2a;
+        }
+
+        .btn-outline {
+            border: 1px solid #b2c8a2;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2c6e2f;
+            color: white !important;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* Contact Hero Section */
+        .contact-hero {
+            background: linear-gradient(135deg, #e8f0e4 0%, #d4e8ca 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 0 0 3rem 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            color: #2d5a2b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: #4a6b3a;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Container */
+        .contact-container {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edeadf;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: #4c8b3c;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: #2d5a2b;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card p {
+            color: #6b7c62;
+            line-height: 1.6;
+        }
+
+        .info-card a {
+            color: #4c8b3c;
+            text-decoration: none;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Form Section */
+        .contact-form-section {
+            background: white;
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edeadf;
+        }
+
+        .contact-form-section h2 {
+            color: #2d5a2b;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-section p {
+            color: #6b7c62;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2d5a2b;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4c8b3c;
+        }
+
+        .submit-btn {
+            background: #2c6e2f;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #1f5321;
+        }
+
+        /* Map Section */
+        .map-section {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            border: 1px solid #edeadf;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #2d5a2b;
+            margin-bottom: 2rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #edeadf;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #2d5a2b;
+            font-size: 1.1rem;
+        }
+
+        .faq-question i {
+            color: #4c8b3c;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #6b7c62;
+            line-height: 1.6;
+            margin-top: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 1rem;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Office Hours */
+        .hours-section {
+            background: #eef4ea;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .hours-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hours-container h2 {
+            color: #2d5a2b;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hours-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hours-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            min-width: 200px;
+        }
+
+        .hours-card h3 {
+            color: #2d5a2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-card p {
+            color: #6b7c62;
+            margin: 0.3rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f3820;
+            color: #e4ecdd;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 610px;
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #2e3b2c;
+        }
+        .modal-card input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 0.7rem 0;
+            border-radius: 50px;
+            border: 1px solid #ccc;
+        }
+        .modal-card button {
+            background: #2c6e2f;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .switch-modal {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .switch-modal span {
+            color: #2c6e2f;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .register-form {
+            display: grid;
+            gap: 0.85rem;
+        }
+        .register-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .auth-field label {
+            display: block;
+            color: #6b7c62;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+        }
+        .auth-field label span {
+            color: #c62828;
+        }
+        .auth-field input {
+            background: #f9fbf6;
+            border: 1px solid #d6e3cf;
+            border-radius: 12px;
+            margin: 0;
+            font-size: 1rem;
+        }
+        .auth-field input:focus {
+            border-color: #2c6e2f;
+            box-shadow: 0 0 0 3px rgba(44, 110, 47, 0.12);
+            outline: none;
+        }
+        .auth-field input.input-error {
+            border-color: #c62828;
+            background: #fff8f8;
+        }
+        .field-error,
+        .field-hint {
+            display: block;
+            font-size: 0.82rem;
+            margin-top: 0.28rem;
+        }
+        .field-error {
+            color: #c62828;
+            min-height: 1rem;
+        }
+        .field-hint {
+            color: #4b5f45;
+        }
+        .password-wrap {
+            position: relative;
+        }
+        .password-wrap input {
+            padding-right: 44px;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7c62;
+            cursor: pointer;
+        }
+        .register-submit {
+            box-shadow: 0 10px 20px rgba(44, 110, 47, 0.18);
+        }
+        #modalMessage.success {
+            color: #2c6e2f !important;
+        }
+        #modalMessage.error {
+            color: #c62828 !important;
+        }
+        @media (max-width: 600px) {
+            .register-row {
+                grid-template-columns: 1fr;
+            }
+            .modal-card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 24px;
+            }
+        }
+        .success-message {
+            background: #4c8b3c;
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="logo-area">
+        <h1><i class="fas fa-hand-holding-heart"></i> Golden Years Care</h1>
+        <p>Compassionate Elderly Support System</p>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about_us.html">About Us</a>
+        <a href="our_services.html">Our Services</a>
+        <a href="contact_us.html" class="active">Contact Us</a>
+        <a href="my_appointment.html">My Appointment</a>
+        <button id="registerNavBtn" class="btn-outline"><i class="fas fa-user-plus"></i> Register</button>
+        <button id="loginNavBtn" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </div>
+</nav>
+
+<!-- Contact Hero Section -->
+<section class="contact-hero">
+    <h1>Get In Touch</h1>
+    <p>We're here to help and answer any questions you might have. Reach out to us anytime!</p>
+</section>
+
+<!-- Contact Info Cards -->
+<div class="contact-container">
+    <div class="contact-info">
+        <div class="info-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Visit Us</h3>
+            <p>123 Elderly Care Street<br>Downtown District<br>New York, NY 10001</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Call Us</h3>
+            <p><a href="tel:+1800ELDERLY">1-800-ELDERLY</a><br>Mon-Sat: 8am - 8pm<br>Emergency: 24/7</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email Us</h3>
+            <p><a href="mailto:info@goldenyears.com">info@goldenyears.com</a><br><a href="mailto:support@goldenyears.com">support@goldenyears.com</a></p>
+        </div>
+        <div class="info-card">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/1234567890">+1 (234) 567-890</a><br>Quick response within minutes</p>
+        </div>
+    </div>
+</div>
+
+<!-- Contact Form and Map -->
+<div class="contact-container">
+    <div class="contact-form-section">
+        <h2>Send Us a Message</h2>
+        <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="fullname">Full Name *</label>
+                <input type="text" id="fullname" name="fullname" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="appointment">Book Appointment</option>
+                    <option value="service">Service Information</option>
+                    <option value="complaint">Feedback/Complaint</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Please describe your inquiry or concern..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+            <div id="formMessage" style="margin-top: 1rem;"></div>
+        </form>
+    </div>
+
+    <div class="contact-form-section">
+        <h2><i class="fas fa-clock"></i> Office Hours</h2>
+        <div style="margin: 1.5rem 0;">
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #eee;">
+                <span><strong>Monday - Friday</strong></span>
+                <span>8:00 AM - 8:00 PM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #eee;">
+                <span><strong>Saturday</strong></span>
+                <span>9:00 AM - 6:00 PM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #eee;">
+                <span><strong>Sunday</strong></span>
+                <span>10:00 AM - 4:00 PM</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 0.8rem 0;">
+                <span><strong>Emergency Support</strong></span>
+                <span>24/7 Available</span>
+            </div>
+        </div>
+        
+        <h2><i class="fas fa-globe"></i> Social Media</h2>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <a href="#" style="background: #3b5998; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem;"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="background: #1da1f2; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="background: #e4405f; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="background: #0077b5; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem;"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" style="background: #25d366; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Map Section -->
+<div class="map-section">
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1x3024.2219901290355!2d-74.00369368400567!3d40.71312937933022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bed6d1f%3A0xd0c6e6b4f2b7e6c9!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1645637182969!5m2!1sen!2sus" 
+                allowfullscreen="" loading="lazy"></iframe>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+    <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+    <div class="faq-grid">
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What services do you offer for seniors?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                We offer comprehensive services including health checkups, daily living assistance, companionship, physical therapy, emergency response, and remote health monitoring.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How do I book an appointment?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                You can book an appointment by registering/login to your account and visiting the "My Appointment" page. You can also call us directly at 1-800-ELDERLY.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Are your caregivers certified?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Yes, all our caregivers are certified, trained professionals who undergo background checks and regular skill assessments.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do you accept insurance?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                We work with most major insurance providers. Please contact us for specific insurance verification and coverage details.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What areas do you serve?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                We currently serve the greater New York metropolitan area, including Manhattan, Brooklyn, Queens, and surrounding suburbs.
+            </div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can family members get updates?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Absolutely! Family members receive regular updates through our mobile app, email notifications, and monthly care reports.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Golden Years Care — Elderly Support System | Compassion • Reliability • Respect</p>
+    <p style="margin-top: 8px;"><i class="fas fa-phone-alt"></i> 1800-ELDERLY &nbsp;|&nbsp; <i class="fas fa-envelope"></i> hello@goldenyears.com</p>
+</footer>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-card">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <div id="modalFormContainer"></div>
+    </div>
+</div>
+
+<script>
+    // Authentication state management
+    let currentUser = null;
+    
+    function loadSession() {
+        const stored = localStorage.getItem('elderly_user');
+        if (stored) {
+            currentUser = JSON.parse(stored);
+            updateAuthUI();
+        }
+    }
+    
+    function updateAuthUI() {
+        const registerBtn = document.getElementById('registerNavBtn');
+        const loginBtn = document.getElementById('loginNavBtn');
+        if (currentUser) {
+            registerBtn.style.display = 'none';
+            loginBtn.innerHTML = `<i class="fas fa-user-check"></i> ${currentUser.username} (Logout)`;
+            loginBtn.style.background = "#e0e7db";
+            loginBtn.style.color = "#2e3b2c";
+        } else {
+            registerBtn.style.display = 'inline-block';
+            loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login`;
+            loginBtn.style.background = "#2c6e2f";
+            loginBtn.style.color = "white";
+        }
+    }
+    
+    function saveSession(user) {
+        currentUser = user;
+        localStorage.setItem('elderly_user', JSON.stringify(user));
+        updateAuthUI();
+    }
+    
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('elderly_user');
+        updateAuthUI();
+        alert("You have been logged out.");
+    }
+    
+    function registerUser(username, password, fullName, email, phone, firstName, lastName) {
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        if (users.find(u => u.username === username)) {
+            return { success: false, msg: "Email address already exists." };
+        }
+        users.push({
+            username: username,
+            password: btoa(password),
+            fullName: fullName,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            phone: phone,
+            role: 'user',
+            appointments: []
+        });
+        localStorage.setItem('elderly_users', JSON.stringify(users));
+        saveSession({ username: username, role: 'user', fullName: fullName, email: email, phone: phone });
+        return { success: true, msg: "Registration successful!" };
+    }
+    
+    function loginUser(username, password) {
+        username = String(username).trim().toLowerCase();
+        password = String(password).trim();
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        const user = users.find(u => u.username === username && atob(u.password) === password);
+        if (user) {
+            saveSession({ username: user.username, role: 'user', fullName: user.fullName });
+            return { success: true, msg: `Welcome back!` };
+        }
+        return { success: false, msg: "Invalid credentials." };
+    }
+    
+    function setFieldError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(`${fieldId}Error`);
+        if (!field || !error) return;
+        field.classList.toggle('input-error', Boolean(message));
+        error.innerText = message;
+    }
+
+    function clearRegisterErrors() {
+        ['regFirstName', 'regLastName', 'regEmail', 'regPhone', 'regPassword', 'regConfirmPassword']
+            .forEach(id => setFieldError(id, ''));
+        const msg = document.getElementById('modalMessage');
+        if (msg) {
+            msg.innerText = '';
+            msg.className = 'message';
+        }
+    }
+
+    function validateRegisterForm() {
+        clearRegisterErrors();
+        const values = {
+            firstName: document.getElementById('regFirstName').value.trim(),
+            lastName: document.getElementById('regLastName').value.trim(),
+            email: document.getElementById('regEmail').value.trim(),
+            phone: document.getElementById('regPhone').value.trim(),
+            password: document.getElementById('regPassword').value,
+            confirmPassword: document.getElementById('regConfirmPassword').value
+        };
+        let isValid = true;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^0\d{9}$/;
+
+        if (!values.firstName) {
+            setFieldError('regFirstName', 'First name is required.');
+            isValid = false;
+        }
+        if (!values.lastName) {
+            setFieldError('regLastName', 'Last name is required.');
+            isValid = false;
+        }
+        if (!emailPattern.test(values.email)) {
+            setFieldError('regEmail', 'Enter a valid email address.');
+            isValid = false;
+        }
+        if (!phonePattern.test(values.phone)) {
+            setFieldError('regPhone', 'Must start with 0 and be exactly 10 digits.');
+            isValid = false;
+        }
+        if (values.password.length < 6) {
+            setFieldError('regPassword', 'Password must be at least 6 characters.');
+            isValid = false;
+        }
+        if (values.confirmPassword !== values.password) {
+            setFieldError('regConfirmPassword', 'Passwords do not match.');
+            isValid = false;
+        }
+
+        return { isValid, values };
+    }
+
+    function togglePasswordVisibility(inputId, iconElement) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
+        iconElement.classList.toggle('fa-eye', !showPassword);
+        iconElement.classList.toggle('fa-eye-slash', showPassword);
+    }
+
+    function showModal(type) {
+        const container = document.getElementById('modalFormContainer');
+        const modal = document.getElementById('authModal');
+        if (type === 'login') {
+            container.innerHTML = `
+                <h3><i class="fas fa-sign-in-alt"></i> Login</h3>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button id="submitLoginBtn">Login</button>
+                <div class="switch-modal">New user? <span id="switchToRegister">Create Account</span></div>
+                <div id="modalMessage" class="message" style="margin-top:10px;"></div>
+            `;
+            document.getElementById('submitLoginBtn')?.addEventListener('click', () => {
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value.trim();
+                const res = loginUser(username, password);
+                document.getElementById('modalMessage').innerText = res.msg;
+                if (res.success) {
+                    setTimeout(() => modal.style.display = 'none', 1000);
+                    if (res.isAdmin) window.location.href = "admin_dasboard.html";
+                }
+            });
+            document.getElementById('switchToRegister')?.addEventListener('click', () => showModal('register'));
+        } else {
+            container.innerHTML = `
+                <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                <form id="registerForm" class="register-form" novalidate>
+                    <div class="register-row">
+                        <div class="auth-field">
+                            <label for="regFirstName">First Name <span>*</span></label>
+                            <input type="text" id="regFirstName" placeholder="First name" autocomplete="given-name">
+                            <small class="field-error" id="regFirstNameError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="regLastName">Last Name <span>*</span></label>
+                            <input type="text" id="regLastName" placeholder="Last name" autocomplete="family-name">
+                            <small class="field-error" id="regLastNameError"></small>
+                        </div>
+                    </div>
+                    <div class="auth-field">
+                        <label for="regEmail">Email Address <span>*</span></label>
+                        <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email">
+                        <small class="field-error" id="regEmailError"></small>
+                    </div>
+                    <div class="auth-field">
+                        <label for="regPhone">Phone Number <span>*</span></label>
+                        <input type="tel" id="regPhone" placeholder="0XXXXXXXXX (10 digits)" autocomplete="tel">
+                        <small class="field-hint">Must start with 0 and be exactly 10 digits.</small>
+                        <small class="field-error" id="regPhoneError"></small>
+                    </div>
+                    <div class="auth-field">
+                        <label for="regPassword">Password <span>*</span></label>
+                        <div class="password-wrap">
+                            <input type="password" id="regPassword" placeholder="Min. 6 characters" autocomplete="new-password">
+                            <i class="fas fa-eye toggle-password" id="toggleRegPassword" title="Show password"></i>
+                        </div>
+                        <small class="field-error" id="regPasswordError"></small>
+                    </div>
+                    <div class="auth-field">
+                        <label for="regConfirmPassword">Confirm Password <span>*</span></label>
+                        <input type="password" id="regConfirmPassword" placeholder="Repeat password" autocomplete="new-password">
+                        <small class="field-error" id="regConfirmPasswordError"></small>
+                    </div>
+                    <button type="submit" id="submitRegisterBtn" class="register-submit"><i class="fas fa-user-plus"></i> Create Account</button>
+                </form>
+                <div class="switch-modal">Have an account? <span id="switchToLogin">Login</span></div>
+                <div id="modalMessage" class="message" style="margin-top:10px;"></div>
+            `;
+            document.getElementById('toggleRegPassword')?.addEventListener('click', function() {
+                togglePasswordVisibility('regPassword', this);
+            });
+            document.getElementById('registerForm')?.addEventListener('input', clearRegisterErrors);
+            document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { isValid, values } = validateRegisterForm();
+                const msgDiv = document.getElementById('modalMessage');
+                if (!isValid) {
+                    msgDiv.innerText = "Please fix the highlighted fields.";
+                    msgDiv.className = 'message error';
+                    return;
+                }
+                const fullName = `${values.firstName} ${values.lastName}`;
+                const res = registerUser(values.email, values.password, fullName, values.email, values.phone, values.firstName, values.lastName);
+                msgDiv.innerText = res.msg;
+                msgDiv.className = res.success ? 'message success' : 'message error';
+                if (res.success) setTimeout(() => modal.style.display = 'none', 1000);
+            });
+            document.getElementById('switchToLogin')?.addEventListener('click', () => showModal('login'));
+        }
+        modal.style.display = 'flex';
+    }
+    
+    function closeModal() {
+        document.getElementById('authModal').style.display = 'none';
+    }
+    
+    // FAQ Toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+    
+    // Contact Form Submission
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fullname = document.getElementById('fullname').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        if (fullname && email && subject && message) {
+            // Store message in localStorage for demo
+            const messages = JSON.parse(localStorage.getItem('contact_messages') || '[]');
+            messages.push({
+                id: Date.now(),
+                fullname,
+                email,
+                subject,
+                message,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem('contact_messages', JSON.stringify(messages));
+            
+            document.getElementById('formMessage').innerHTML = '<div class="success-message"><i class="fas fa-check-circle"></i> Thank you! Your message has been sent. We\'ll get back to you soon.</div>';
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                document.getElementById('formMessage').innerHTML = '';
+            }, 5000);
+        }
+    });
+    
+    document.getElementById('registerNavBtn')?.addEventListener('click', () => showModal('register'));
+    document.getElementById('loginNavBtn')?.addEventListener('click', () => {
+        if (currentUser) logout();
+        else showModal('login');
+    });
+    document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === document.getElementById('authModal')) closeModal(); });
+    
+    loadSession();
+</script>
+</body>
+</html>
+
+
+

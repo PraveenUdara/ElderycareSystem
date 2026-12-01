@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments - Golden Years Care | Elderly Support System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f9f7f3;
+            color: #2e3b2c;
+            line-height: 1.5;
+        }
+
+        /* Navigation styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fffef7;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            padding: 1rem 2.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e2dcd0;
+        }
+
+        .logo-area h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #2c6e2f, #5a9e4e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-area p {
+            font-size: 0.75rem;
+            color: #7c6e4e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3c5a3a;
+            padding: 0.5rem 0.8rem;
+            transition: 0.2s;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #e9f0e5;
+            color: #2b5e2a;
+        }
+
+        .btn-outline {
+            border: 1px solid #b2c8a2;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2c6e2f;
+            color: white !important;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .appointment-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            color: #2d5a2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #6b7c62;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2dcd0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7c62;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab-btn:hover {
+            color: #2c6e2f;
+        }
+
+        .tab-btn.active {
+            color: #2c6e2f;
+            border-bottom: 3px solid #2c6e2f;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Appointment Cards Section */
+        .appointments-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #edeadf;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #2d5a2b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eef4ea;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            background: #f0f4ec;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #2c6e2f;
+            color: white;
+        }
+
+        /* Appointment Card */
+        .appointment-card {
+            background: #fefef8;
+            border: 1px solid #e8e4d8;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .appointment-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .appointment-type {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .type-doctor {
+            background: #e3f2e8;
+            color: #2c6e2f;
+        }
+
+        .type-care {
+            background: #e8eaf6;
+            color: #3949ab;
+        }
+
+        .appointment-status {
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-upcoming {
+            background: #fff3e0;
+            color: #e67e22;
+        }
+
+        .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-cancelled {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .appointment-details {
+            color: #5c6e53;
+            font-size: 0.9rem;
+        }
+
+        .appointment-details p {
+            margin: 0.3rem 0;
+        }
+
+        .appointment-actions {
+            margin-top: 0.8rem;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .cancel-btn {
+            background: none;
+            border: 1px solid #dc3545;
+            color: #dc3545;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .cancel-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .no-appointments {
+            text-align: center;
+            padding: 3rem;
+            color: #8b9c7a;
+        }
+
+        /* Booking Form Section */
+        .booking-section {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border: 1px solid #edeadf;
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #6b7c62;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            margin: 1.2rem 0 1rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: "";
+            flex: 1;
+            border-top: 1px solid #dce8d6;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #6b7c62;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .form-group label span {
+            color: #c62828;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d6e3cf;
+            border-radius: 12px;
+            background: #f9fbf6;
+            color: #2e3b2c;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4c8b3c;
+            box-shadow: 0 0 0 3px rgba(44, 110, 47, 0.12);
+        }
+
+        .form-group .input-error {
+            border-color: #c62828;
+            background: #fff8f8;
+        }
+
+        .form-hint,
+        .booking-error {
+            display: block;
+            font-size: 0.82rem;
+            margin-top: 0.28rem;
+        }
+
+        .form-hint {
+            color: #4b5f45;
+        }
+
+        .booking-error {
+            color: #c62828;
+            min-height: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .book-btn {
+            background: #2c6e2f;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .book-btn:hover {
+            background: #1f5321;
+        }
+
+        .booking-message {
+            margin-top: 0.8rem;
+            font-weight: 600;
+        }
+
+        .booking-message.success {
+            color: #2c6e2f;
+        }
+
+        .booking-message.error {
+            color: #c62828;
+        }
+
+        /* Unregistered User View */
+        .login-prompt {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #edeadf;
+        }
+
+        .login-prompt i {
+            font-size: 4rem;
+            color: #8ab87a;
+            margin-bottom: 1rem;
+        }
+
+        .login-prompt h2 {
+            color: #2d5a2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-prompt p {
+            color: #6b7c62;
+            margin-bottom: 1.5rem;
+        }
+
+        .prompt-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .prompt-login-btn {
+            background: #2c6e2f;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .prompt-register-btn {
+            background: white;
+            color: #2c6e2f;
+            padding: 0.7rem 1.5rem;
+            border: 1px solid #2c6e2f;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quick-actions {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #edeadf;
+        }
+
+        .quick-actions h4 {
+            color: #2d5a2b;
+            margin-bottom: 0.8rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: #f0f4ec;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #2c6e2f;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Calendar Preview */
+        .calendar-preview {
+            background: #fefef8;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.3rem;
+            text-align: center;
+        }
+
+        .calendar-day {
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            color: #5c6e53;
+        }
+
+        .calendar-day.other-month {
+            color: #c0c8b8;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f3820;
+            color: #e4ecdd;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: white;
+            width: 90%;
+            max-width: 610px;
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #2e3b2c;
+        }
+        .modal-card input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 0.7rem 0;
+            border-radius: 50px;
+            border: 1px solid #ccc;
+        }
+        .modal-card button {
+            background: #2c6e2f;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .switch-modal {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .switch-modal span {
+            color: #2c6e2f;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .register-form {
+            display: grid;
+            gap: 0.85rem;
+        }
+        .register-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .auth-field label {
+            display: block;
+            color: #6b7c62;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+        }
+        .auth-field label span {
+            color: #c62828;
+        }
+        .auth-field input {
+            background: #f9fbf6;
+            border: 1px solid #d6e3cf;
+            border-radius: 12px;
+            margin: 0;
+            font-size: 1rem;
+        }
+        .auth-field input:focus {
+            border-color: #2c6e2f;
+            box-shadow: 0 0 0 3px rgba(44, 110, 47, 0.12);
+            outline: none;
+        }
+        .auth-field input.input-error {
+            border-color: #c62828;
+            background: #fff8f8;
+        }
+        .field-error,
+        .field-hint {
+            display: block;
+            font-size: 0.82rem;
+            margin-top: 0.28rem;
+        }
+        .field-error {
+            color: #c62828;
+            min-height: 1rem;
+        }
+        .field-hint {
+            color: #4b5f45;
+        }
+        .password-wrap {
+            position: relative;
+        }
+        .password-wrap input {
+            padding-right: 44px;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7c62;
+            cursor: pointer;
+        }
+        .register-submit {
+            box-shadow: 0 10px 20px rgba(44, 110, 47, 0.18);
+        }
+        #modalMessage.success {
+            color: #2c6e2f !important;
+        }
+        #modalMessage.error {
+            color: #c62828 !important;
+        }
+        @media (max-width: 600px) {
+            .register-row {
+                grid-template-columns: 1fr;
+            }
+            .modal-card {
+                padding: 1.6rem 1.2rem;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="logo-area">
+        <h1><i class="fas fa-hand-holding-heart"></i> Golden Years Care</h1>
+        <p>Compassionate Elderly Support System</p>
+    </div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about_us.html">About Us</a>
+        <a href="our_services.html">Our Services</a>
+        <a href="contact_us.html">Contact Us</a>
+        <a href="my_appointment.html" class="active">My Appointment</a>
+        <button id="registerNavBtn" class="btn-outline"><i class="fas fa-user-plus"></i> Register</button>
+        <button id="loginNavBtn" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </div>
+</nav>
+
+<div class="appointment-container" id="appointmentContainer">
+    <!-- Content will be dynamically loaded based on login status -->
+</div>
+
+<footer>
+    <p>© 2025 Golden Years Care — Elderly Support System | Compassion • Reliability • Respect</p>
+    <p style="margin-top: 8px;"><i class="fas fa-phone-alt"></i> 1800-ELDERLY &nbsp;|&nbsp; <i class="fas fa-envelope"></i> hello@goldenyears.com</p>
+</footer>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-card">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <div id="modalFormContainer"></div>
+    </div>
+</div>
+
+<script>
+    // Authentication and Appointment Management
+    let currentUser = null;
+    let currentFilter = 'all';
+    let currentTab = 'all';
+
+    function loadSession() {
+        const stored = localStorage.getItem('elderly_user');
+        if (stored) {
+            currentUser = JSON.parse(stored);
+            updateAuthUI();
+        }
+        renderAppointmentPage();
+    }
+
+    function updateAuthUI() {
+        const registerBtn = document.getElementById('registerNavBtn');
+        const loginBtn = document.getElementById('loginNavBtn');
+        if (currentUser) {
+            registerBtn.style.display = 'none';
+            loginBtn.innerHTML = `<i class="fas fa-user-check"></i> ${currentUser.username} (Logout)`;
+            loginBtn.style.background = "#e0e7db";
+            loginBtn.style.color = "#2e3b2c";
+        } else {
+            registerBtn.style.display = 'inline-block';
+            loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Login`;
+            loginBtn.style.background = "#2c6e2f";
+            loginBtn.style.color = "white";
+        }
+    }
+
+    function saveSession(user) {
+        currentUser = user;
+        localStorage.setItem('elderly_user', JSON.stringify(user));
+        updateAuthUI();
+        renderAppointmentPage();
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('elderly_user');
+        updateAuthUI();
+        renderAppointmentPage();
+        alert("You have been logged out.");
+    }
+
+    function registerUser(username, password, fullName, email, phone, firstName, lastName) {
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        if (users.find(u => u.username === username)) {
+            return { success: false, msg: "Email address already exists." };
+        }
+        users.push({
+            username: username,
+            password: btoa(password),
+            fullName: fullName,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            phone: phone,
+            role: 'user',
+            appointments: []
+        });
+        localStorage.setItem('elderly_users', JSON.stringify(users));
+        saveSession({ username: username, role: 'user', fullName: fullName, email: email, phone: phone });
+        return { success: true, msg: "Registration successful!" };
+    }
+
+    function loginUser(username, password) {
+        username = String(username).trim().toLowerCase();
+        password = String(password).trim();
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        const user = users.find(u => u.username === username && atob(u.password) === password);
+        if (user) {
+            saveSession({ username: user.username, role: 'user', fullName: user.fullName });
+            return { success: true, msg: `Welcome back!` };
+        }
+        return { success: false, msg: "Invalid credentials." };
+    }
+
+    function bookAppointment(type, doctorName, careType, date, time, notes, details = {}) {
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        const userIndex = users.findIndex(u => u.username === currentUser.username);
+        
+        if (userIndex !== -1) {
+            const newAppointment = {
+                id: Date.now(),
+                type: type,
+                doctorName: doctorName || null,
+                careType: careType || null,
+                date: date,
+                time: time,
+                notes: notes,
+                details: details,
+                status: 'upcoming',
+                bookedOn: new Date().toISOString()
+            };
+            
+            users[userIndex].appointments.push(newAppointment);
+            localStorage.setItem('elderly_users', JSON.stringify(users));
+            renderAppointmentPage();
+            return true;
+        }
+        return false;
+    }
+
+    function cancelAppointment(appointmentId) {
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        const userIndex = users.findIndex(u => u.username === currentUser.username);
+        
+        if (userIndex !== -1) {
+            const appointmentIndex = users[userIndex].appointments.findIndex(a => a.id === appointmentId);
+            if (appointmentIndex !== -1) {
+                users[userIndex].appointments[appointmentIndex].status = 'cancelled';
+                localStorage.setItem('elderly_users', JSON.stringify(users));
+                renderAppointmentPage();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function getUserAppointments() {
+        let users = JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        const user = users.find(u => u.username === currentUser?.username);
+        return user?.appointments || [];
+    }
+
+    function getFilteredAppointments() {
+        let appointments = getUserAppointments();
+        
+        if (currentFilter === 'upcoming') {
+            appointments = appointments.filter(a => a.status === 'upcoming');
+        } else if (currentFilter === 'completed') {
+            appointments = appointments.filter(a => a.status === 'completed');
+        } else if (currentFilter === 'cancelled') {
+            appointments = appointments.filter(a => a.status === 'cancelled');
+        }
+        
+        if (currentTab === 'doctor') {
+            appointments = appointments.filter(a => a.type === 'doctor');
+        } else if (currentTab === 'care') {
+            appointments = appointments.filter(a => a.type === 'care');
+        }
+        
+        return appointments;
+    }
+
+    // Render Unregistered User View
+    function renderUnregisteredView() {
+        return `
+            <div class="login-prompt">
+                <i class="fas fa-lock"></i>
+                <h2>Sign In Required</h2>
+                <p>Please login or create an account to view and manage your appointments.</p>
+                <div class="prompt-buttons">
+                    <button class="prompt-login-btn" onclick="showModal('login')"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    <button class="prompt-register-btn" onclick="showModal('register')"><i class="fas fa-user-plus"></i> Register</button>
+                </div>
+                <div class="quick-actions">
+                    <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="showModal('login')"><i class="fas fa-calendar-plus"></i> Book Doctor Appointment</button>
+                        <button class="action-btn" onclick="showModal('login')"><i class="fas fa-hands-helping"></i> Book Care Appointment</button>
+                        <a href="contact_us.html" class="action-btn"><i class="fas fa-headset"></i> Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Render Calendar Preview
+    function renderCalendar() {
+        const currentDate = new Date();
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        
+        const firstDay = new Date(year, month, 1);
+        const startDay = firstDay.getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        let calendarHtml = `
+            <div class="calendar-preview">
+                <div class="calendar-header">
+                    <span>${monthNames[month]} ${year}</span>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day">S</div><div class="calendar-day">M</div><div class="calendar-day">T</div><div class="calendar-day">W</div>
+                    <div class="calendar-day">T</div><div class="calendar-day">F</div><div class="calendar-day">S</div>
+        `;
+        
+        for (let i = 0; i < startDay; i++) {
+            const prevMonthDays = new Date(year, month, 0).getDate();
+            calendarHtml += `<div class="calendar-day other-month">${prevMonthDays - startDay + i + 1}</div>`;
+        }
+        
+        for (let i = 1; i <= daysInMonth; i++) {
+            calendarHtml += `<div class="calendar-day">${i}</div>`;
+        }
+        
+        const remainingDays = 42 - (startDay + daysInMonth);
+        for (let i = 1; i <= remainingDays; i++) {
+            calendarHtml += `<div class="calendar-day other-month">${i}</div>`;
+        }
+        
+        calendarHtml += `</div></div>`;
+        return calendarHtml;
+    }
+
+    // Render Registered User View
+    function renderRegisteredView() {
+        const appointments = getFilteredAppointments();
+        
+        return `
+            <div class="page-header">
+                <h1><i class="fas fa-calendar-alt"></i> My Appointments</h1>
+                <p>Manage your doctor and care appointments</p>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn ${currentTab === 'all' ? 'active' : ''}" onclick="setTab('all')">All Appointments</button>
+                <button class="tab-btn ${currentTab === 'doctor' ? 'active' : ''}" onclick="setTab('doctor')">Doctor Bookings</button>
+                <button class="tab-btn ${currentTab === 'care' ? 'active' : ''}" onclick="setTab('care')">Care Bookings</button>
+            </div>
+            
+            <div class="two-column">
+                <div class="appointments-section">
+                    <div class="section-title">
+                        <i class="fas fa-list"></i> ${currentTab === 'all' ? 'All Appointments' : (currentTab === 'doctor' ? 'Doctor Appointments' : 'Care Person Appointments')}
+                    </div>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn ${currentFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All</button>
+                        <button class="filter-btn ${currentFilter === 'upcoming' ? 'active' : ''}" onclick="setFilter('upcoming')">Upcoming</button>
+                        <button class="filter-btn ${currentFilter === 'completed' ? 'active' : ''}" onclick="setFilter('completed')">Completed</button>
+                        <button class="filter-btn ${currentFilter === 'cancelled' ? 'active' : ''}" onclick="setFilter('cancelled')">Cancelled</button>
+                    </div>
+                    
+                    <div id="appointmentsList">
+                        ${appointments.length === 0 ? `
+                            <div class="no-appointments">
+                                <i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <p>No appointments found</p>
+                                <p style="font-size: 0.85rem;">Book a doctor or care appointment to get started.</p>
+                            </div>
+                        ` : appointments.map(app => `
+                            <div class="appointment-card">
+                                <div class="appointment-header">
+                                    <span class="appointment-type ${app.type === 'doctor' ? 'type-doctor' : 'type-care'}">
+                                        <i class="fas ${app.type === 'doctor' ? 'fa-user-md' : 'fa-hands-helping'}"></i> 
+                                        ${app.type === 'doctor' ? 'Doctor Appointment' : 'Care Appointment'}
+                                    </span>
+                                    <span class="appointment-status status-${app.status}">${app.status.charAt(0).toUpperCase() + app.status.slice(1)}</span>
+                                </div>
+                                <div class="appointment-details">
+                                    ${app.type === 'doctor' ? `<p><strong>Doctor:</strong> ${app.doctorName}</p>` : `<p><strong>Care Type:</strong> ${app.careType}</p>`}
+                                    ${app.details?.patientName ? `<p><strong>Patient:</strong> ${app.details.patientName}, Age ${app.details.patientAge}</p>` : ''}
+                                    ${app.details?.guardianName ? `<p><strong>Guardian:</strong> ${app.details.guardianName} (${app.details.guardianRelation})</p>` : ''}
+                                    <p><strong>Date:</strong> ${app.date}</p>
+                                    <p><strong>Time:</strong> ${app.time}</p>
+                                    ${app.notes ? `<p><strong>Notes:</strong> ${app.notes}</p>` : ''}
+                                </div>
+                                ${app.status === 'upcoming' ? `
+                                    <div class="appointment-actions">
+                                        <button class="cancel-btn" onclick="cancelAppointment(${app.id})"><i class="fas fa-times"></i> Cancel</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    ${renderCalendar()}
+                </div>
+                
+                <div class="booking-section">
+                    <div class="section-title"><i class="fas fa-plus-circle"></i> Book New Appointment</div>
+                    
+                    <form id="bookingForm">
+                        <div class="form-divider">Patient / Elderly Person Details</div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientName">Patient Full Name <span>*</span></label>
+                                <input type="text" id="patientName" placeholder="Elderly person's full name">
+                                <small class="booking-error" id="patientNameError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientAge">Patient Age <span>*</span> (40-150)</label>
+                                <input type="number" id="patientAge" min="40" max="150" placeholder="e.g. 74">
+                                <small class="form-hint">Age must be between 40 and 150.</small>
+                                <small class="booking-error" id="patientAgeError"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientNic">Patient NIC / ID <span>*</span></label>
+                                <input type="text" id="patientNic" placeholder="e.g. 750234567V or 200012345678">
+                                <small class="form-hint">Old format: 9 digits + V/X | New format: 12 digits</small>
+                                <small class="booking-error" id="patientNicError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientPhone">Patient Phone <span>*</span></label>
+                                <input type="tel" id="patientPhone" placeholder="0XXXXXXXXX">
+                                <small class="form-hint">Must start with 0, 10 digits</small>
+                                <small class="booking-error" id="patientPhoneError"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientAddress">Patient Address <span>*</span></label>
+                            <input type="text" id="patientAddress" placeholder="Full home address for care visit">
+                            <small class="booking-error" id="patientAddressError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentNotes">Medical Conditions / Special Notes <span>*</span></label>
+                            <textarea id="appointmentNotes" rows="4" placeholder="Existing conditions, allergies, care requirements..."></textarea>
+                            <small class="booking-error" id="appointmentNotesError"></small>
+                        </div>
+
+                        <div class="form-divider">Family / Guardian Contact</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guardianName">Guardian Name <span>*</span></label>
+                                <input type="text" id="guardianName" placeholder="Full name of guardian">
+                                <small class="booking-error" id="guardianNameError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianPhone">Guardian Phone <span>*</span></label>
+                                <input type="tel" id="guardianPhone" placeholder="0XXXXXXXXX">
+                                <small class="form-hint">Must start with 0, 10 digits</small>
+                                <small class="booking-error" id="guardianPhoneError"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guardianRelation">Relationship to Patient <span>*</span></label>
+                            <select id="guardianRelation">
+                                <option value="">-- Select relationship --</option>
+                                <option value="Son">Son</option>
+                                <option value="Daughter">Daughter</option>
+                                <option value="Spouse">Spouse</option>
+                                <option value="Sibling">Sibling</option>
+                                <option value="Relative">Relative</option>
+                                <option value="Friend">Friend</option>
+                                <option value="Legal Guardian">Legal Guardian</option>
+                            </select>
+                            <small class="booking-error" id="guardianRelationError"></small>
+                        </div>
+
+                        <div class="form-divider">Care Service Details</div>
+
+                        <div class="form-group">
+                            <label for="careService">Care Service Required <span>*</span></label>
+                            <select id="careService">
+                                <option value="">-- Select care service --</option>
+                                <option value="Daily Living Assistance">Daily Living Assistance</option>
+                                <option value="Companionship Services">Companionship Services</option>
+                                <option value="Physical Therapy">Physical Therapy</option>
+                                <option value="Memory Care Support">Memory Care Support</option>
+                                <option value="Emergency Response">Emergency Response</option>
+                                <option value="Medication Reminder">Medication Reminder</option>
+                                <option value="Full Day Care Visit">Full Day Care Visit</option>
+                            </select>
+                            <small class="booking-error" id="careServiceError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numberOfDays">Number of Days <span>*</span></label>
+                            <select id="numberOfDays">
+                                <option value="">-- Select days --</option>
+                                <option value="1">1 Day</option>
+                                <option value="3">3 Days</option>
+                                <option value="7">7 Days</option>
+                                <option value="14">14 Days</option>
+                                <option value="30">30 Days</option>
+                            </select>
+                            <small class="form-hint">Total fee = daily rate x number of days</small>
+                            <small class="booking-error" id="numberOfDaysError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="caregiverGender">Preferred Caregiver Gender <span>*</span></label>
+                            <select id="caregiverGender">
+                                <option value="">-- Select preference --</option>
+                                <option value="No Preference">No Preference</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                            <small class="booking-error" id="caregiverGenderError"></small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointmentDate">Service Start Date <span>*</span></label>
+                                <input type="date" id="appointmentDate">
+                                <small class="form-hint"><i class="fas fa-info-circle"></i> Future dates only</small>
+                                <small class="booking-error" id="appointmentDateError"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="appointmentTime">Service Time <span>*</span></label>
+                                <input type="time" id="appointmentTime">
+                                <small class="form-hint">Select a future time</small>
+                                <small class="booking-error" id="appointmentTimeError"></small>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="book-btn"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+                        <div id="bookingMessage" class="booking-message"></div>
+                    </form>
+                    
+                    <div class="quick-actions">
+                        <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                        <div class="action-buttons">
+                            <a href="contact_us.html" class="action-btn"><i class="fas fa-headset"></i> Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderAppointmentPage() {
+        const container = document.getElementById('appointmentContainer');
+        if (currentUser) {
+            container.innerHTML = renderRegisteredView();
+            attachFormListener();
+        } else {
+            container.innerHTML = renderUnregisteredView();
+        }
+    }
+
+    function setBookingError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(`${fieldId}Error`);
+        if (!field || !error) return;
+        field.classList.toggle('input-error', Boolean(message));
+        error.innerText = message;
+    }
+
+    function clearBookingErrors() {
+        [
+            'patientName', 'patientAge', 'patientNic', 'patientPhone', 'patientAddress',
+            'appointmentNotes', 'guardianName', 'guardianPhone', 'guardianRelation',
+            'careService', 'numberOfDays', 'caregiverGender', 'appointmentDate', 'appointmentTime'
+        ].forEach(id => setBookingError(id, ''));
+        const message = document.getElementById('bookingMessage');
+        if (message) {
+            message.innerText = '';
+            message.className = 'booking-message';
+        }
+    }
+
+    function validateBookingForm() {
+        clearBookingErrors();
+        const values = {
+            patientName: document.getElementById('patientName').value.trim(),
+            patientAge: document.getElementById('patientAge').value.trim(),
+            patientNic: document.getElementById('patientNic').value.trim(),
+            patientPhone: document.getElementById('patientPhone').value.trim(),
+            patientAddress: document.getElementById('patientAddress').value.trim(),
+            appointmentNotes: document.getElementById('appointmentNotes').value.trim(),
+            guardianName: document.getElementById('guardianName').value.trim(),
+            guardianPhone: document.getElementById('guardianPhone').value.trim(),
+            guardianRelation: document.getElementById('guardianRelation').value,
+            careService: document.getElementById('careService').value,
+            numberOfDays: document.getElementById('numberOfDays').value,
+            caregiverGender: document.getElementById('caregiverGender').value,
+            appointmentDate: document.getElementById('appointmentDate').value,
+            appointmentTime: document.getElementById('appointmentTime').value
+        };
+        let isValid = true;
+        const phonePattern = /^0\d{9}$/;
+        const nicPattern = /^(\d{9}[VXvx]|\d{12})$/;
+        const age = Number(values.patientAge);
+
+        if (!values.patientName) {
+            setBookingError('patientName', 'Patient full name is required.');
+            isValid = false;
+        }
+        if (!age || age < 40 || age > 150) {
+            setBookingError('patientAge', 'Age must be between 40 and 150.');
+            isValid = false;
+        }
+        if (!nicPattern.test(values.patientNic)) {
+            setBookingError('patientNic', 'Enter 9 digits plus V/X or 12 digits.');
+            isValid = false;
+        }
+        if (!phonePattern.test(values.patientPhone)) {
+            setBookingError('patientPhone', 'Patient phone must start with 0 and be 10 digits.');
+            isValid = false;
+        }
+        if (!values.patientAddress) {
+            setBookingError('patientAddress', 'Patient address is required.');
+            isValid = false;
+        }
+        if (!values.appointmentNotes) {
+            setBookingError('appointmentNotes', 'Please add medical conditions or special notes.');
+            isValid = false;
+        }
+        if (!values.guardianName) {
+            setBookingError('guardianName', 'Guardian name is required.');
+            isValid = false;
+        }
+        if (!phonePattern.test(values.guardianPhone)) {
+            setBookingError('guardianPhone', 'Guardian phone must start with 0 and be 10 digits.');
+            isValid = false;
+        }
+        if (!values.guardianRelation) {
+            setBookingError('guardianRelation', 'Select relationship to patient.');
+            isValid = false;
+        }
+        if (!values.careService) {
+            setBookingError('careService', 'Select care service required.');
+            isValid = false;
+        }
+        if (!values.numberOfDays) {
+            setBookingError('numberOfDays', 'Select number of days.');
+            isValid = false;
+        }
+        if (!values.caregiverGender) {
+            setBookingError('caregiverGender', 'Select caregiver gender preference.');
+            isValid = false;
+        }
+
+        const now = new Date();
+        const selectedDateTime = values.appointmentDate && values.appointmentTime
+            ? new Date(`${values.appointmentDate}T${values.appointmentTime}`)
+            : null;
+        if (!values.appointmentDate) {
+            setBookingError('appointmentDate', 'Select service start date.');
+            isValid = false;
+        } else if (selectedDateTime && selectedDateTime <= now) {
+            setBookingError('appointmentDate', 'Select a future date.');
+            isValid = false;
+        }
+        if (!values.appointmentTime) {
+            setBookingError('appointmentTime', 'Select service time.');
+            isValid = false;
+        } else if (selectedDateTime && selectedDateTime <= now) {
+            setBookingError('appointmentTime', 'Select a future time.');
+            isValid = false;
+        }
+
+        return { isValid, values };
+    }
+
+    function attachFormListener() {
+        const form = document.getElementById('bookingForm');
+        const dateInput = document.getElementById('appointmentDate');
+
+        if (dateInput) {
+            dateInput.min = new Date().toISOString().split('T')[0];
+        }
+        
+        if (form) {
+            form.addEventListener('input', clearBookingErrors);
+            form.addEventListener('change', clearBookingErrors);
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const { isValid, values } = validateBookingForm();
+                const message = document.getElementById('bookingMessage');
+
+                if (!isValid) {
+                    message.innerText = "Please fix the highlighted fields.";
+                    message.className = 'booking-message error';
+                    return;
+                }
+
+                const details = {
+                    patientName: values.patientName,
+                    patientAge: values.patientAge,
+                    patientNic: values.patientNic,
+                    patientPhone: values.patientPhone,
+                    patientAddress: values.patientAddress,
+                    guardianName: values.guardianName,
+                    guardianPhone: values.guardianPhone,
+                    guardianRelation: values.guardianRelation,
+                    numberOfDays: values.numberOfDays,
+                    caregiverGender: values.caregiverGender
+                };
+                
+                if (bookAppointment('care', null, values.careService, values.appointmentDate, values.appointmentTime, values.appointmentNotes, details)) {
+                    message.innerText = "Appointment booked successfully!";
+                    message.className = 'booking-message success';
+                    alert("Your appointment has been booked successfully! Our care team will contact you soon.");
+                    form.reset();
+                    setTimeout(() => {
+                        renderAppointmentPage();
+                    }, 700);
+                } else {
+                    message.innerText = "Failed to book appointment.";
+                    message.className = 'booking-message error';
+                }
+            });
+        }
+    }
+
+    function setTab(tab) {
+        currentTab = tab;
+        renderAppointmentPage();
+    }
+
+    function setFilter(filter) {
+        currentFilter = filter;
+        renderAppointmentPage();
+    }
+
+    function setFieldError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const error = document.getElementById(`${fieldId}Error`);
+        if (!field || !error) return;
+        field.classList.toggle('input-error', Boolean(message));
+        error.innerText = message;
+    }
+
+    function clearRegisterErrors() {
+        ['regFirstName', 'regLastName', 'regEmail', 'regPhone', 'regPassword', 'regConfirmPassword']
+            .forEach(id => setFieldError(id, ''));
+        const msg = document.getElementById('modalMessage');
+        if (msg) {
+            msg.innerText = '';
+            msg.className = '';
+        }
+    }
+
+    function validateRegisterForm() {
+        clearRegisterErrors();
+        const values = {
+            firstName: document.getElementById('regFirstName').value.trim(),
+            lastName: document.getElementById('regLastName').value.trim(),
+            email: document.getElementById('regEmail').value.trim(),
+            phone: document.getElementById('regPhone').value.trim(),
+            password: document.getElementById('regPassword').value,
+            confirmPassword: document.getElementById('regConfirmPassword').value
+        };
+        let isValid = true;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^0\d{9}$/;
+
+        if (!values.firstName) {
+            setFieldError('regFirstName', 'First name is required.');
+            isValid = false;
+        }
+        if (!values.lastName) {
+            setFieldError('regLastName', 'Last name is required.');
+            isValid = false;
+        }
+        if (!emailPattern.test(values.email)) {
+            setFieldError('regEmail', 'Enter a valid email address.');
+            isValid = false;
+        }
+        if (!phonePattern.test(values.phone)) {
+            setFieldError('regPhone', 'Must start with 0 and be exactly 10 digits.');
+            isValid = false;
+        }
+        if (values.password.length < 6) {
+            setFieldError('regPassword', 'Password must be at least 6 characters.');
+            isValid = false;
+        }
+        if (values.confirmPassword !== values.password) {
+            setFieldError('regConfirmPassword', 'Passwords do not match.');
+            isValid = false;
+        }
+
+        return { isValid, values };
+    }
+
+    function togglePasswordVisibility(inputId, iconElement) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
+        iconElement.classList.toggle('fa-eye', !showPassword);
+        iconElement.classList.toggle('fa-eye-slash', showPassword);
+    }
+
+    // Modal Functions
+    function showModal(type) {
+        const container = document.getElementById('modalFormContainer');
+        const modal = document.getElementById('authModal');
+        if (type === 'login') {
+            container.innerHTML = `
+                <h3><i class="fas fa-sign-in-alt"></i> Login</h3>
+                <input type="text" id="loginUsername" placeholder="Username">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <button id="submitLoginBtn">Login</button>
+                <div class="switch-modal">New user? <span id="switchToRegister">Create Account</span></div>
+                <div id="modalMessage" style="margin-top:10px; color: #c62828;"></div>
+            `;
+            document.getElementById('submitLoginBtn')?.addEventListener('click', () => {
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value.trim();
+                const res = loginUser(username, password);
+                document.getElementById('modalMessage').innerText = res.msg;
+                if (res.success) {
+                    if (res.isAdmin) {
+                        window.location.href = "admin_dasboard.html";
+                    } else {
+                        setTimeout(() => modal.style.display = 'none', 1000);
+                    }
+                }
+            });
+            document.getElementById('switchToRegister')?.addEventListener('click', () => showModal('register'));
+        } else {
+            container.innerHTML = `
+                <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                <form id="registerForm" class="register-form" novalidate>
+                    <div class="register-row">
+                        <div class="auth-field">
+                            <label for="regFirstName">First Name <span>*</span></label>
+                            <input type="text" id="regFirstName" placeholder="First name" autocomplete="given-name">
+                            <small class="field-error" id="regFirstNameError"></small>
+                        </div>
+                        <div class="auth-field">
+                            <label for="regLastName">Last Name <span>*</span></label>
+                            <input type="text" id="regLastName" placeholder="Last name" autocomplete="family-name">
+                            <small class="field-error" id="regLastNameError"></small>
+                        </div>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="regEmail">Email Address <span>*</span></label>
+                        <input type="email" id="regEmail" placeholder="your@email.com" autocomplete="email">
+                        <small class="field-error" id="regEmailError"></small>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="regPhone">Phone Number <span>*</span></label>
+                        <input type="tel" id="regPhone" placeholder="0XXXXXXXXX (10 digits)" autocomplete="tel">
+                        <small class="field-hint">Must start with 0 and be exactly 10 digits.</small>
+                        <small class="field-error" id="regPhoneError"></small>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="regPassword">Password <span>*</span></label>
+                        <div class="password-wrap">
+                            <input type="password" id="regPassword" placeholder="Min. 6 characters" autocomplete="new-password">
+                            <i class="fas fa-eye toggle-password" id="toggleRegPassword" title="Show password"></i>
+                        </div>
+                        <small class="field-error" id="regPasswordError"></small>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="regConfirmPassword">Confirm Password <span>*</span></label>
+                        <input type="password" id="regConfirmPassword" placeholder="Repeat password" autocomplete="new-password">
+                        <small class="field-error" id="regConfirmPasswordError"></small>
+                    </div>
+
+                    <button type="submit" id="submitRegisterBtn" class="register-submit"><i class="fas fa-user-plus"></i> Create Account</button>
+                </form>
+                <div class="switch-modal">Already have an account? <span id="switchToLogin">Login</span></div>
+                <div id="modalMessage" style="margin-top:10px;"></div>
+            `;
+            document.getElementById('toggleRegPassword')?.addEventListener('click', function() {
+                togglePasswordVisibility('regPassword', this);
+            });
+            document.getElementById('registerForm')?.addEventListener('input', clearRegisterErrors);
+            document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { isValid, values } = validateRegisterForm();
+                const msgDiv = document.getElementById('modalMessage');
+                if (!isValid) {
+                    msgDiv.innerText = "Please fix the highlighted fields.";
+                    msgDiv.className = 'error';
+                    return;
+                }
+                const fullName = `${values.firstName} ${values.lastName}`;
+                const res = registerUser(values.email, values.password, fullName, values.email, values.phone, values.firstName, values.lastName);
+                msgDiv.innerText = res.msg;
+                msgDiv.className = res.success ? 'success' : 'error';
+                if (res.success) setTimeout(() => modal.style.display = 'none', 1000);
+            });
+            document.getElementById('switchToLogin')?.addEventListener('click', () => showModal('login'));
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('authModal').style.display = 'none';
+    }
+
+    // Make functions global for onclick handlers
+    window.showModal = showModal;
+    window.setTab = setTab;
+    window.setFilter = setFilter;
+    window.cancelAppointment = cancelAppointment;
+    window.logout = logout;
+
+    document.getElementById('registerNavBtn')?.addEventListener('click', () => showModal('register'));
+    document.getElementById('loginNavBtn')?.addEventListener('click', () => {
+        if (currentUser) logout();
+        else showModal('login');
+    });
+    document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === document.getElementById('authModal')) closeModal(); });
+
+    loadSession();
+</script>
+</body>
+</html>
+
+
+

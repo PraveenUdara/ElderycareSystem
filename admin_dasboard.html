@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Golden Years Care</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #eef6fb;
+            color: #2e3b2c;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .admin-shell {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            background: #fffef7;
+            border-right: 1px solid #d7e4ef;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-inner {
+            padding: 1.8rem 0.75rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.7rem;
+        }
+
+        .sidebar-label {
+            color: #91a2b4;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            margin: 0 0.75rem 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .nav-item {
+            align-items: center;
+            border-radius: 12px;
+            color: #46647d;
+            display: grid;
+            font-size: 1rem;
+            font-weight: 700;
+            gap: 0.8rem;
+            grid-template-columns: 22px 1fr auto;
+            margin: 0.2rem 0;
+            padding: 0.78rem 0.9rem;
+            text-decoration: none;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            background: #e8f0ea;
+            color: #1f6f3d;
+        }
+
+        .badge {
+            background: #2c6e2f;
+            border-radius: 999px;
+            color: white;
+            font-size: 0.78rem;
+            min-width: 25px;
+            padding: 0.1rem 0.45rem;
+            text-align: center;
+        }
+
+        .badge.red {
+            background: #e34a43;
+        }
+
+        .badge.purple {
+            background: #8d43b6;
+        }
+
+        .sidebar-user {
+            align-items: center;
+            border-top: 1px solid #d7e4ef;
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: 44px 1fr;
+            padding: 1.1rem 0.9rem;
+        }
+
+        .avatar {
+            align-items: center;
+            background: #2c7a41;
+            border-radius: 12px;
+            color: white;
+            display: flex;
+            font-weight: 800;
+            height: 44px;
+            justify-content: center;
+            width: 44px;
+        }
+
+        .sidebar-user strong {
+            color: #1d2f20;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-user span {
+            color: #6b7c62;
+            font-size: 0.84rem;
+        }
+
+        .main {
+            min-width: 0;
+            padding: 1.6rem;
+        }
+
+        .page-header {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .page-header h1 {
+            color: #233b28;
+            font-size: 1.7rem;
+        }
+
+        .page-header p {
+            color: #5f7567;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 800;
+            padding: 0.72rem 0.95rem;
+            text-decoration: none;
+        }
+
+        .btn-light {
+            background: white;
+            border: 1px solid #cfe0d0;
+            color: #2e3b2c;
+        }
+
+        .btn-primary {
+            background: #2c6e2f;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #c62828;
+            color: white;
+        }
+
+        .overview-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-bottom: 1.8rem;
+            min-width: 0;
+        }
+
+        .metric-card,
+        .panel {
+            background: white;
+            border: 1px solid #d3e3ef;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(74, 105, 130, 0.08);
+            min-width: 0;
+        }
+
+        .metric-card {
+            min-height: 190px;
+            padding: 1.35rem;
+        }
+
+        .metric-icon {
+            align-items: center;
+            border-radius: 14px;
+            display: flex;
+            height: 60px;
+            justify-content: center;
+            margin-bottom: 1.6rem;
+            width: 60px;
+        }
+
+        .metric-icon i {
+            font-size: 1.45rem;
+        }
+
+        .metric-icon.blue {
+            background: #e6f1ee;
+            color: #247a45;
+        }
+
+        .metric-icon.purple {
+            background: #f0e6f4;
+            color: #8d43b6;
+        }
+
+        .metric-icon.orange {
+            background: #fff0df;
+            color: #e67b1e;
+        }
+
+        .metric-icon.red {
+            background: #ffe9e7;
+            color: #e34a43;
+        }
+
+        .metric-card strong {
+            color: #15291a;
+            display: block;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2.15rem;
+            font-weight: 500;
+        }
+
+        .metric-card span {
+            color: #4d6a82;
+            display: block;
+            margin: 0.1rem 0 0.35rem;
+        }
+
+        .metric-card small {
+            color: #21a35c;
+            font-weight: 800;
+        }
+
+        .metric-card small.alert {
+            color: #e34a43;
+        }
+
+        .analytics-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+            margin-bottom: 1.8rem;
+            min-width: 0;
+        }
+
+        .panel-header {
+            align-items: center;
+            border-bottom: 1px solid #edf2f6;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .panel-header h2,
+        .panel-header h3 {
+            color: #17271b;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.35rem;
+        }
+
+        .panel-body {
+            padding: 1.4rem 1.5rem;
+        }
+
+        .chart-frame {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .line-chart {
+            height: 100%;
+            width: 100%;
+        }
+
+        .line-chart text {
+            fill: #666;
+            font-size: 12px;
+        }
+
+        .donut-wrap {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            min-height: 320px;
+        }
+
+        .donut {
+            background:
+                radial-gradient(circle at center, white 0 38%, transparent 39%),
+                conic-gradient(#2c86d9 0 25%, #e54b3f 25% 55%, #8d43b6 55% 67%, #28a95f 67% 84%, #e98023 84% 93%, #93a3a1 93% 100%);
+            border-radius: 50%;
+            height: 260px;
+            width: 260px;
+        }
+
+        .management-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+            align-items: start;
+            min-width: 0;
+            margin-bottom: 1.8rem;
+        }
+
+        .appointment-manager {
+            min-height: 430px;
+        }
+
+        .create-section {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 0.9rem;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #6b7c62;
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+        }
+
+        input,
+        select,
+        textarea {
+            background: #f9fbf6;
+            border: 1px solid #d6e3cf;
+            border-radius: 12px;
+            color: #2e3b2c;
+            font-size: 0.95rem;
+            padding: 0.72rem 0.85rem;
+            width: 100%;
+        }
+
+        textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .manager-tools {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            border-collapse: collapse;
+            min-width: 0;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #edf2e9;
+            font-size: 0.92rem;
+            padding: 0.8rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: #5c6e53;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            border-radius: 999px;
+            display: inline-flex;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            text-transform: capitalize;
+        }
+
+        .status-upcoming {
+            background: #fff4d8;
+            color: #8a5b00;
+        }
+
+        .status-completed {
+            background: #e5f4e0;
+            color: #2c6e2f;
+        }
+
+        .status-cancelled {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .icon-btn {
+            align-items: center;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            height: 38px;
+            justify-content: center;
+            width: 42px;
+        }
+
+        .icon-btn.view {
+            background: white;
+            border: 2px solid #2c7abf;
+            color: #2c7abf;
+        }
+
+        .icon-btn.edit {
+            background: #f4a018;
+            color: white;
+        }
+
+        .icon-btn.delete {
+            background: #e34a43;
+            color: white;
+        }
+
+        .condition-chip {
+            background: #edf6fa;
+            border-radius: 999px;
+            color: #2c7abf;
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin: 0.1rem;
+            padding: 0.2rem 0.6rem;
+        }
+
+        .initials {
+            align-items: center;
+            background: #22b88f;
+            border-radius: 9px;
+            color: white;
+            display: inline-flex;
+            font-size: 0.8rem;
+            font-weight: 900;
+            height: 40px;
+            justify-content: center;
+            margin-right: 0.7rem;
+            width: 40px;
+        }
+
+        .patient-cell {
+            align-items: center;
+            display: flex;
+            min-width: 170px;
+        }
+
+        .message {
+            font-weight: 700;
+            margin-top: 0.8rem;
+        }
+
+        .message.success {
+            color: #2c6e2f;
+        }
+
+        .message.error {
+            color: #c62828;
+        }
+
+        .guard {
+            display: none;
+            margin: 5rem auto;
+            max-width: 620px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 1200px) {
+            .analytics-grid,
+            .management-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 820px) {
+            .admin-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                height: auto;
+                position: static;
+            }
+
+            .sidebar-inner {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+
+            .overview-grid,
+            .analytics-grid,
+            .management-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 1.1rem;
+            }
+
+            .manager-tools {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar">
+            <div class="sidebar-inner">
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Overview</div>
+                    <a class="nav-item active" href="#dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Management</div>
+                    <a class="nav-item" href="#users"><i class="fas fa-user-friends"></i><span>Elderly Profiles</span><span class="badge" id="sidebarUsers">0</span></a>
+                    <a class="nav-item" href="#medicines"><i class="fas fa-pills"></i><span>Medicines</span><span class="badge red">3</span></a>
+                    <a class="nav-item" href="#appointments"><i class="fas fa-hand-holding-heart"></i><span>Care Person Booking</span><span class="badge purple" id="sidebarCare">0</span></a>
+                    <a class="nav-item" href="#appointments"><i class="fas fa-user-md"></i><span>Doctor Booking</span><span class="badge" id="sidebarDoctor">0</span></a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Insights</div>
+                    <a class="nav-item" href="#reports"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+                    <a class="nav-item" href="#messages"><i class="fas fa-envelope"></i><span>Messages</span><span class="badge" id="sidebarMessages">0</span></a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">System</div>
+                    <a class="nav-item" href="index.html"><i class="fas fa-globe"></i><span>Public Site</span></a>
+                    <a class="nav-item" href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+                </div>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong id="adminName">Admin</strong>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </aside>
+
+        <main id="adminDashboard" class="main">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p id="adminWelcome">Manage elderly profiles, bookings, alerts, and reports.</p>
+                </div>
+                <div class="top-actions">
+                    <a class="btn btn-light" href="index.html"><i class="fas fa-home"></i> Website</a>
+                    <button class="btn btn-primary" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+
+            <section class="overview-grid" id="dashboard">
+                <div class="metric-card">
+                    <div class="metric-icon blue"><i class="fas fa-users"></i></div>
+                    <strong id="totalUsers">0</strong>
+                    <span>Total Elderly Persons</span>
+                    <small id="activeUsers">0 active</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon purple"><i class="fas fa-hand-holding-heart"></i></div>
+                    <strong id="totalAppointments">0</strong>
+                    <span>Care Person Bookings</span>
+                    <small id="careVisits">0 care visits</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon orange"><i class="fas fa-pills"></i></div>
+                    <strong>6</strong>
+                    <span>Medicines Tracked</span>
+                    <small>5 on track</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                    <strong id="cancelledAppointments">0</strong>
+                    <span>Emergency Alerts</span>
+                    <small class="alert">Needs attention</small>
+                </div>
+            </section>
+
+            <section class="analytics-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-chart-line"></i> Monthly Appointments 2026</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="chart-frame">
+                            <svg class="line-chart" viewBox="0 0 920 300" preserveAspectRatio="none" aria-label="Monthly appointment line chart">
+                                <line x1="40" y1="250" x2="890" y2="250" stroke="#dfe8ee" />
+                                <line x1="40" y1="210" x2="890" y2="210" stroke="#dfe8ee" />
+                                <line x1="40" y1="170" x2="890" y2="170" stroke="#dfe8ee" />
+                                <line x1="40" y1="130" x2="890" y2="130" stroke="#dfe8ee" />
+                                <line x1="40" y1="90" x2="890" y2="90" stroke="#dfe8ee" />
+                                <line x1="40" y1="50" x2="890" y2="50" stroke="#dfe8ee" />
+                                <path d="M40 215 L115 190 L190 160 L265 178 L340 132 L415 148 L490 120 L565 140 L640 88 L715 105 L790 76 L890 50 L890 250 L40 250 Z" fill="rgba(44, 110, 47, 0.12)" />
+                                <polyline points="40,215 115,190 190,160 265,178 340,132 415,148 490,120 565,140 640,88 715,105 790,76 890,50" fill="none" stroke="#2c6e2f" stroke-width="4" />
+                                <g fill="#2c6e2f">
+                                    <circle cx="40" cy="215" r="5" /><circle cx="115" cy="190" r="5" /><circle cx="190" cy="160" r="5" />
+                                    <circle cx="265" cy="178" r="5" /><circle cx="340" cy="132" r="5" /><circle cx="415" cy="148" r="5" />
+                                    <circle cx="490" cy="120" r="5" /><circle cx="565" cy="140" r="5" /><circle cx="640" cy="88" r="5" />
+                                    <circle cx="715" cy="105" r="5" /><circle cx="790" cy="76" r="5" /><circle cx="890" cy="50" r="5" />
+                                </g>
+                                <g>
+                                    <text x="28" y="254">0</text><text x="20" y="214">10</text><text x="20" y="174">20</text>
+                                    <text x="20" y="134">30</text><text x="20" y="94">40</text><text x="20" y="54">50</text>
+                                    <text x="35" y="282">Jan</text><text x="108" y="282">Feb</text><text x="183" y="282">Mar</text>
+                                    <text x="258" y="282">Apr</text><text x="333" y="282">May</text><text x="408" y="282">Jun</text>
+                                    <text x="483" y="282">Jul</text><text x="558" y="282">Aug</text><text x="633" y="282">Sep</text>
+                                    <text x="708" y="282">Oct</text><text x="783" y="282">Nov</text><text x="873" y="282">Dec</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-chart-pie"></i> Elderly by Condition</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="donut-wrap">
+                            <div class="donut" aria-label="Elderly condition donut chart"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="management-grid">
+                <div class="panel appointment-manager" id="appointments">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Appointment Management</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="manager-tools">
+                            <input id="appointmentSearch" type="search" placeholder="Search by name, service, condition...">
+                            <select id="appointmentStatusFilter">
+                                <option value="all">All Status</option>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Gender</th>
+                                        <th>Medical Condition</th>
+                                        <th>Contact</th>
+                                        <th>Emergency Contact</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appointmentsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" id="users">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-users"></i> Elderly Profiles</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Role</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="create-section">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-plus-circle"></i> Create Appointment</h3>
+                    </div>
+                    <div class="panel-body">
+                        <form id="adminAppointmentForm">
+                            <div class="form-grid">
+                                <div class="form-group full">
+                                    <label for="appointmentUser">User</label>
+                                    <select id="appointmentUser" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name</label>
+                                    <input id="patientName" type="text" placeholder="Patient full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="patientAge">Patient Age</label>
+                                    <input id="patientAge" type="number" min="40" max="150" placeholder="74" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="careService">Care Service</label>
+                                    <select id="careService" required>
+                                        <option value="">Select service</option>
+                                        <option value="Daily Living Assistance">Daily Living Assistance</option>
+                                        <option value="Companionship Services">Companionship Services</option>
+                                        <option value="Physical Therapy">Physical Therapy</option>
+                                        <option value="Memory Care Support">Memory Care Support</option>
+                                        <option value="Emergency Response">Emergency Response</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="numberOfDays">Number of Days</label>
+                                    <select id="numberOfDays" required>
+                                        <option value="">Select days</option>
+                                        <option value="1">1 Day</option>
+                                        <option value="3">3 Days</option>
+                                        <option value="7">7 Days</option>
+                                        <option value="14">14 Days</option>
+                                        <option value="30">30 Days</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceDate">Service Date</label>
+                                    <input id="serviceDate" type="date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceTime">Service Time</label>
+                                    <input id="serviceTime" type="time" required>
+                                </div>
+                                <div class="form-group full">
+                                    <label for="appointmentNotes">Notes</label>
+                                    <textarea id="appointmentNotes" placeholder="Care requirements or admin notes" required></textarea>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="appointmentSubmitBtn" type="submit"><i class="fas fa-calendar-plus"></i> Create Appointment</button>
+                            <button class="btn btn-light" id="cancelEditBtn" type="button" style="display:none;">Cancel Update</button>
+                            <div id="formMessage" class="message"></div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <section id="adminGuard" class="guard panel">
+        <h2><i class="fas fa-lock"></i> Admin Login Required</h2>
+        <p style="margin: 0.8rem 0 1.2rem;">Please login from the website login button using the admin email and password.</p>
+        <a class="btn btn-primary" href="index.html">Go to Login</a>
+    </section>
+
+    <script>
+        let editingAppointment = null;
+
+        function getCurrentUser() {
+            try {
+                return JSON.parse(localStorage.getItem('elderly_user') || 'null');
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('elderly_users') || '[]');
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('elderly_users', JSON.stringify(users));
+        }
+
+        function getAllAppointments() {
+            return getUsers().flatMap((user, userIndex) => {
+                const appointments = user.appointments || [];
+                return appointments.map((appointment, appointmentIndex) => ({
+                    ...appointment,
+                    userIndex,
+                    appointmentIndex,
+                    userEmail: user.email || user.username,
+                    userName: user.fullName || user.username
+                }));
+            });
+        }
+
+        function requireAdmin() {
+            const user = getCurrentUser();
+            const isAdmin = user && user.role === 'admin';
+            document.querySelector('.admin-shell').style.display = isAdmin ? 'grid' : 'none';
+            document.getElementById('adminGuard').style.display = isAdmin ? 'none' : 'block';
+
+            if (isAdmin) {
+                document.getElementById('adminName').innerText = user.fullName || 'Administrator';
+                document.getElementById('adminWelcome').innerText = `Logged in as ${user.username}.`;
+                renderDashboard();
+            }
+        }
+
+        function renderDashboard() {
+            const users = getUsers();
+            const appointments = getAllAppointments();
+            const careAppointments = appointments.filter(item => item.type !== 'doctor');
+            const doctorAppointments = appointments.filter(item => item.type === 'doctor');
+            const cancelled = appointments.filter(item => item.status === 'cancelled').length;
+
+            document.getElementById('totalUsers').innerText = users.length;
+            document.getElementById('activeUsers').innerText = `${Math.max(0, users.length)} active`;
+            document.getElementById('totalAppointments').innerText = careAppointments.length;
+            document.getElementById('careVisits').innerText = `${appointments.filter(item => item.status === 'upcoming').length} care visits`;
+            document.getElementById('cancelledAppointments').innerText = cancelled;
+            document.getElementById('sidebarUsers').innerText = users.length;
+            document.getElementById('sidebarCare').innerText = careAppointments.length;
+            document.getElementById('sidebarDoctor').innerText = doctorAppointments.length;
+            document.getElementById('sidebarMessages').innerText = JSON.parse(localStorage.getItem('elderly_contact_messages') || '[]').length;
+
+            renderUserOptions(users);
+            renderUsers(users);
+            renderAppointments(getFilteredAppointments(appointments));
+        }
+
+        function getFilteredAppointments(appointments) {
+            const search = document.getElementById('appointmentSearch')?.value.trim().toLowerCase() || '';
+            const status = document.getElementById('appointmentStatusFilter')?.value || 'all';
+
+            return appointments.filter(appointment => {
+                const patientName = appointment.details?.patientName || appointment.patientName || '';
+                const service = appointment.careType || appointment.details?.careService || '';
+                const notes = appointment.notes || '';
+                const haystack = `${patientName} ${service} ${notes} ${appointment.userName} ${appointment.userEmail}`.toLowerCase();
+                const matchesSearch = !search || haystack.includes(search);
+                const matchesStatus = status === 'all' || (appointment.status || 'upcoming') === status;
+                return matchesSearch && matchesStatus;
+            });
+        }
+
+        function renderUserOptions(users) {
+            const select = document.getElementById('appointmentUser');
+            select.innerHTML = users.length
+                ? users.map((user, index) => `<option value="${index}">${user.fullName || user.username} (${user.email || user.username})</option>`).join('')
+                : '<option value="">No users available</option>';
+        }
+
+        function renderUsers(users) {
+            const tbody = document.getElementById('usersTable');
+            tbody.innerHTML = users.length ? users.map(user => `
+                <tr>
+                    <td>${user.fullName || user.username}</td>
+                    <td>${user.email || user.username}</td>
+                    <td>${user.phone || '-'}</td>
+                    <td>${user.role || 'user'}</td>
+                </tr>
+            `).join('') : '<tr><td colspan="4">No registered users yet.</td></tr>';
+        }
+
+        function renderAppointments(appointments) {
+            const tbody = document.getElementById('appointmentsTable');
+            tbody.innerHTML = appointments.length ? appointments.map(appointment => {
+                const patientName = appointment.details?.patientName || appointment.patientName || 'Patient';
+                const patientAge = appointment.details?.patientAge || '-';
+                const gender = appointment.details?.caregiverGender || 'Any';
+                const service = appointment.careType || appointment.details?.careService || 'Care Appointment';
+                const patientPhone = appointment.details?.patientPhone || '-';
+                const guardianName = appointment.details?.guardianName || appointment.userName || '-';
+                const guardianPhone = appointment.details?.guardianPhone || appointment.userEmail || '-';
+                const initials = patientName.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase();
+                const conditionChips = [service, appointment.notes ? appointment.notes.split(',')[0] : 'Care'].map(item => `<span class="condition-chip">${item}</span>`).join('');
+                return `
+                    <tr>
+                        <td><div class="patient-cell"><span class="initials">${initials}</span><strong>${patientName}</strong></div></td>
+                        <td>${patientAge}</td>
+                        <td>${gender}</td>
+                        <td>${conditionChips}</td>
+                        <td>${patientPhone}<br><small>${appointment.date || '-'} ${appointment.time || ''}</small></td>
+                        <td>${guardianName}<br><small>${guardianPhone}</small></td>
+                        <td><span class="status-pill status-${appointment.status || 'upcoming'}">${appointment.status || 'upcoming'}</span></td>
+                        <td>
+                            <div class="row-actions">
+                                <button class="icon-btn view" title="View appointment" onclick="viewAppointment(${appointment.userIndex}, ${appointment.appointmentIndex})"><i class="fas fa-eye"></i></button>
+                                <button class="icon-btn edit" title="Update appointment" onclick="editAppointment(${appointment.userIndex}, ${appointment.appointmentIndex})"><i class="fas fa-edit"></i></button>
+                                <button class="icon-btn delete" title="Delete appointment" onclick="deleteAppointment(${appointment.userIndex}, ${appointment.appointmentIndex})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') : '<tr><td colspan="8">No appointments found.</td></tr>';
+        }
+
+        function getAppointment(userIndex, appointmentIndex) {
+            const users = getUsers();
+            return {
+                users,
+                appointment: users[userIndex]?.appointments?.[appointmentIndex]
+            };
+        }
+
+        function viewAppointment(userIndex, appointmentIndex) {
+            const { appointment } = getAppointment(userIndex, appointmentIndex);
+            if (!appointment) return;
+            const patientName = appointment.details?.patientName || 'Patient';
+            const age = appointment.details?.patientAge || '-';
+            const service = appointment.careType || 'Care Appointment';
+            alert(`Appointment Details\n\nPatient: ${patientName}\nAge: ${age}\nService: ${service}\nDate: ${appointment.date || '-'}\nTime: ${appointment.time || '-'}\nStatus: ${appointment.status || 'upcoming'}\nNotes: ${appointment.notes || '-'}`);
+        }
+
+        function editAppointment(userIndex, appointmentIndex) {
+            const { appointment } = getAppointment(userIndex, appointmentIndex);
+            if (!appointment) return;
+            editingAppointment = { userIndex, appointmentIndex };
+
+            document.getElementById('appointmentUser').value = userIndex;
+            document.getElementById('patientName').value = appointment.details?.patientName || '';
+            document.getElementById('patientAge').value = appointment.details?.patientAge || '';
+            document.getElementById('careService').value = appointment.careType || '';
+            document.getElementById('numberOfDays').value = appointment.details?.numberOfDays || '';
+            document.getElementById('serviceDate').value = appointment.date || '';
+            document.getElementById('serviceTime').value = appointment.time || '';
+            document.getElementById('appointmentNotes').value = appointment.notes || '';
+            document.getElementById('appointmentSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Update Appointment';
+            document.getElementById('cancelEditBtn').style.display = 'inline-block';
+            document.getElementById('formMessage').innerText = 'Editing selected appointment.';
+            document.getElementById('formMessage').className = 'message success';
+            document.getElementById('users').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateAppointmentStatus(userIndex, appointmentIndex, status) {
+            const users = getUsers();
+            users[userIndex].appointments[appointmentIndex].status = status;
+            saveUsers(users);
+            renderDashboard();
+        }
+
+        function deleteAppointment(userIndex, appointmentIndex) {
+            if (!confirm('Delete this appointment?')) return;
+            const users = getUsers();
+            users[userIndex].appointments.splice(appointmentIndex, 1);
+            saveUsers(users);
+            renderDashboard();
+        }
+
+        document.getElementById('adminAppointmentForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const users = getUsers();
+            const userIndex = document.getElementById('appointmentUser').value;
+            const message = document.getElementById('formMessage');
+
+            if (userIndex === '' || !users[userIndex]) {
+                message.innerText = 'Please register at least one user before creating an appointment.';
+                message.className = 'message error';
+                return;
+            }
+
+            const patientAge = Number(document.getElementById('patientAge').value);
+            if (patientAge < 40 || patientAge > 150) {
+                message.innerText = 'Patient age must be between 40 and 150.';
+                message.className = 'message error';
+                return;
+            }
+
+            const appointment = {
+                id: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].id : Date.now(),
+                type: 'care',
+                doctorName: null,
+                careType: document.getElementById('careService').value,
+                date: document.getElementById('serviceDate').value,
+                time: document.getElementById('serviceTime').value,
+                notes: document.getElementById('appointmentNotes').value.trim(),
+                status: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].status : 'upcoming',
+                bookedOn: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].bookedOn : new Date().toISOString(),
+                details: {
+                    patientName: document.getElementById('patientName').value.trim(),
+                    patientAge: String(patientAge),
+                    numberOfDays: document.getElementById('numberOfDays').value,
+                    caregiverGender: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].details?.caregiverGender || 'Any' : 'Any',
+                    patientPhone: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].details?.patientPhone || '-' : '-',
+                    guardianName: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].details?.guardianName || 'Created by Admin' : 'Created by Admin',
+                    guardianPhone: editingAppointment ? users[editingAppointment.userIndex].appointments[editingAppointment.appointmentIndex].details?.guardianPhone || '-' : '-',
+                    guardianRelation: 'Admin'
+                }
+            };
+
+            if (editingAppointment) {
+                const oldUserIndex = editingAppointment.userIndex;
+                const oldAppointmentIndex = editingAppointment.appointmentIndex;
+                users[oldUserIndex].appointments.splice(oldAppointmentIndex, 1);
+                users[userIndex].appointments = users[userIndex].appointments || [];
+                users[userIndex].appointments.push(appointment);
+            } else {
+                users[userIndex].appointments = users[userIndex].appointments || [];
+                users[userIndex].appointments.push(appointment);
+            }
+            saveUsers(users);
+            this.reset();
+            message.innerText = editingAppointment ? 'Appointment updated successfully.' : 'Appointment created successfully.';
+            message.className = 'message success';
+            editingAppointment = null;
+            document.getElementById('appointmentSubmitBtn').innerHTML = '<i class="fas fa-calendar-plus"></i> Create Appointment';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+            renderDashboard();
+        });
+
+        document.getElementById('cancelEditBtn').addEventListener('click', function() {
+            editingAppointment = null;
+            document.getElementById('adminAppointmentForm').reset();
+            document.getElementById('appointmentSubmitBtn').innerHTML = '<i class="fas fa-calendar-plus"></i> Create Appointment';
+            this.style.display = 'none';
+            document.getElementById('formMessage').innerText = '';
+            document.getElementById('formMessage').className = 'message';
+        });
+
+        document.getElementById('appointmentSearch').addEventListener('input', renderDashboard);
+        document.getElementById('appointmentStatusFilter').addEventListener('change', renderDashboard);
+        document.getElementById('refreshBtn').addEventListener('click', renderDashboard);
+        document.getElementById('logoutLink').addEventListener('click', function(event) {
+            event.preventDefault();
+            localStorage.removeItem('elderly_user');
+            window.location.href = 'index.html';
+        });
+
+        window.updateAppointmentStatus = updateAppointmentStatus;
+        window.viewAppointment = viewAppointment;
+        window.editAppointment = editAppointment;
+        window.deleteAppointment = deleteAppointment;
+
+        requireAdmin();
+    </script>
+</body>
+</html>
